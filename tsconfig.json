@@ -8,14 +8,8 @@
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "erasableSyntaxOnly": true
   },
-  "include": [
-    "fixtures/**/*.ts",
-    "test/**/*.ts",
-    "tools/**/*.ts"
-  ]
+  "include": ["fixtures/**/*.ts", "test/**/*.ts", "tools/**/*.ts"]
 }

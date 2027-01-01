@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "packageManager": "npm@11.20.0",
-  "engines": { "node": ">=24.0.0" },
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test && npm run demo -- --typecheck",
+    "demo": "node tools/v1-01/replay.ts"
   },
   "devDependencies": {
     "@types/node": "26.4.1",

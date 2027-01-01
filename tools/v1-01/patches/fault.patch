@@ -1,0 +1,10 @@
+--- a/fixtures/reminders/src/reminders.ts
++++ b/fixtures/reminders/src/reminders.ts
+@@ -1,6 +1,6 @@
+ import type { Action, Participant } from "../types.ts";
+
+-const intervalHours = { invited: 24, started: 12 };
++const intervalHours = { invited: 24, started: 13 };
+
+ export function actionFor(person: Participant): Action {
+   if (person.status === "submitted" || person.optedOut) return "wait";

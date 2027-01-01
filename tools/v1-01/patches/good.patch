@@ -1,0 +1,25 @@
+diff --git a/fixtures/reminders/src/reminders.ts b/fixtures/reminders/src/reminders.ts
+index eb3f369..c5f36cd 100644
+--- a/fixtures/reminders/src/reminders.ts
++++ b/fixtures/reminders/src/reminders.ts
+@@ -1,15 +1,9 @@
+ import type { Action, Participant } from "../types.ts";
+
++const intervalHours = { invited: 24, started: 12 };
++
+ export function actionFor(person: Participant): Action {
+-  let action: Action = "wait";
+-  if (person.status !== "submitted") {
+-    if (!person.optedOut) {
+-      if (person.hoursSinceMessage === null) {
+-        action = "invite";
+-      } else if (person.hoursSinceMessage >= 24) {
+-        action = "remind";
+-      }
+-    }
+-  }
+-  return action;
++  if (person.status === "submitted" || person.optedOut) return "wait";
++  if (person.hoursSinceMessage === null) return "invite";
++  return person.hoursSinceMessage >= intervalHours[person.status] ? "remind" : "wait";
+ }
