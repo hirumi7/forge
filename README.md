@@ -1,4 +1,8 @@
-# TypeScript quality framework
+# Forge
+
+Forge is a TypeScript project for verifying changes made by coding agents. The goal is to catch behavioral regressions while leaving the agent free to choose an implementation.
+
+**Status** · Early development. The first milestone is a reproducible local test case. It runs without an AI account. The shared verifier, Fallow and SonarQube integrations, and agent benchmarks are planned.
 
 ## V1-01 · Survey reminders
 
@@ -6,7 +10,7 @@ A one-hour error can pass strict TypeScript checking. This development fixture s
 
 ### Run the demonstration
 
-With Node.js 24 or newer, npm and Git installed, run these commands from this folder. They work offline with no project dependencies installed.
+With Node.js 24 or newer, npm and Git installed, run these commands from the repository root. They work offline with no project dependencies installed.
 
 ```sh
 npm test
@@ -57,15 +61,11 @@ The delivery extension takes a fake clock in milliseconds and a local in-memory 
 - [Good patch](tools/v1-01/patches/good.patch) transforms the original snapshot placed at the candidate path. [Fault patch](tools/v1-01/patches/fault.patch) changes only 12 to 13.
 - [Replay](tools/v1-01/replay.ts) fingerprints the policy, types, contract, test runner and package manifest. [Evidence checks](tools/v1-01/evidence.ts) reject missing, malformed, duplicate, stale and skipped test results. Identical good and repaired code has the same content fingerprint and distinct run IDs.
 
-### Scope and ownership
+### Development notes
 
 | Item | Record |
 | --- | --- |
 | Ticket | V1-01, development fixture for revision 2 of the V1 plan |
 | Responsible role | TypeScript engineering, with QA responsible for reviewing expected outcomes |
-| Local branch | `v1-01/reminder-fixture` |
-| Original commit | `9495c1830357d8c5a667f4d8db8a1190f1355dbe` on `main` |
 | Tested tools | Node.js 26.13.0, npm 11.20.0, TypeScript 6.0.3 and Git 2.52.0 |
 | Test inventory | 9 historical, 18 current, 4 delivery and 8 evidence checks |
-
-V1-01 is intentionally local. The artifact contains no user-specific instructions, agent hooks, production credentials, external scanners or model evaluations. Later tickets will define the shared decision schema and integrate live tools. This demo validates a known development example only.
